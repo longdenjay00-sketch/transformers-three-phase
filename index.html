@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive three-phase transformer calculator, winding schematic, IEC 60076 phasor clock, tap simulator, and NEC Article 450 overcurrent reference." />
+  <title>Three-Phase Transformers — Interactive Reference &amp; Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">3φ</div>
+        <div>
+          <h1>Three-Phase Transformer Calculator &amp; Visualizer</h1>
+          <p>Offline-first engineering solver &middot; IEEE C57 &middot; IEC 60076 &middot; NFPA 70 (NEC 450 / 240 / 250)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn" id="btn-reset" title="Reset to 75 kVA 480V Δ → 208Y/120V textbook baseline">
+          Reset Baseline
+        </button>
+        <button type="button" class="btn btn-accent" id="btn-theme" aria-label="Toggle light and dark theme">
+          Light Mode
+        </button>
+      </div>
+    </header>
+
+    <!-- Topology Bar & Presets (DESIGN.md Section 4) -->
+    <section class="topology-bar" aria-label="Transformer Topology and Presets">
+      <div class="topology-group" role="tablist" aria-label="Connection Topology" id="topology-tabs">
+        <button type="button" class="topo-btn active" data-topology="delta-wye" role="tab" aria-selected="true">Δ–Y</button>
+        <button type="button" class="topo-btn" data-topology="wye-delta" role="tab" aria-selected="false">Y–Δ</button>
+        <button type="button" class="topo-btn" data-topology="delta-delta" role="tab" aria-selected="false">Δ–Δ</button>
+        <button type="button" class="topo-btn" data-topology="wye-wye" role="tab" aria-selected="false">Y–Y</button>
+        <button type="button" class="topo-btn" data-topology="open-delta" role="tab" aria-selected="false">Open-Δ</button>
+        <button type="button" class="topo-btn" data-topology="high-leg-delta" role="tab" aria-selected="false">High-Leg Δ</button>
+      </div>
+
+      <div class="preset-strip" aria-label="Quick Nameplate Presets">
+        <span class="preset-label">Presets:</span>
+        <button type="button" class="preset-pill" data-preset="commercial-75">75 kVA 480Δ→208Y</button>
+        <button type="button" class="preset-pill" data-preset="industrial-500">500 kVA 13.8kV→480Y</button>
+        <button type="button" class="preset-pill" data-preset="high-leg-240">150 kVA 240/120 High-Leg</button>
+        <button type="button" class="preset-pill" data-preset="open-delta-50">Open-Δ (2×50 kVA)</button>
+      </div>
+    </section>
+
+    <!-- Live Boundary & Code Warnings -->
+    <section class="warnings-stack" id="warnings-stack" aria-live="polite" aria-label="Engineering and Code Warnings"></section>
+
+    <!-- Main Workspace: Inputs | Side-by-Side Live Results -->
+    <main class="workspace-grid">
+      <!-- Inputs Panel -->
+      <section class="panel" aria-labelledby="inputs-heading">
+        <div class="panel-head">
+          <h2 id="inputs-heading">Nameplate &amp; Operating Inputs</h2>
+          <span class="panel-tag" id="badge-vector">Dyn11</span>
+        </div>
+
+        <form id="calc-form" class="form-grid" novalidate>
+          <div class="field">
+            <label for="input-kva">
+              <span id="label-kva-text">Rated kVA</span>
+              <span class="unit">kVA</span>
+            </label>
+            <input type="number" id="input-kva" min="0.5" step="any" value="75" required />
+            <span class="field-hint" id="hint-kva">3-phase bank nameplate</span>
+          </div>
+
+          <div class="field">
+            <label for="input-z">
+              <span>Impedance (%Z)</span>
+              <span class="unit">%</span>
+            </label>
+            <input type="number" id="input-z" min="0.1" max="100" step="0.1" value="4.5" required />
+            <span class="field-hint">Nameplate Z (0–100%)</span>
+          </div>
+
+          <div class="field">
+            <label for="input-vpri">
+              <span>Primary V<sub>L</sub> (H)</span>
+              <span class="unit">V<sub>LL</sub></span>
+            </label>
+            <input type="number" id="input-vpri" min="1" step="any" value="480" required />
+          </div>
+
+          <div class="field">
+            <label for="input-vsec">
+              <span>Secondary V<sub>L</sub> (X)</span>
+              <span class="unit">V<sub>LL</sub></span>
+            </label>
+            <input type="number" id="input-vsec" min="1" step="any" value="208" required />
+          </div>
+
+          <div class="field">
+            <label for="input-clock">
+              <span>IEC Clock Hour</span>
+              <span class="unit">0–11</span>
+            </label>
+            <select id="input-clock"></select>
+          </div>
+
+          <div class="field">
+            <label for="input-scheme">
+              <span>NEC 450.3 Scheme</span>
+              <span class="unit">OCP</span>
+            </label>
+            <select id="input-scheme">
+              <option value="primary-only">Primary Only</option>
+              <option value="primary-and-secondary" selected>Primary &amp; Secondary</option>
+            </select>
+          </div>
+
+          <div class="divider-label">Tap Changer &amp; Source Parameters</div>
+
+          <div class="field">
+            <label for="input-tap">
+              <span>Primary Tap (FCAN/BN)</span>
+              <span class="unit">%</span>
+            </label>
+            <select id="input-tap">
+              <option value="5">+5.0% (2 FCAN)</option>
+              <option value="2.5">+2.5% (1 FCAN)</option>
+              <option value="0" selected>0.0% (Nominal)</option>
+              <option value="-2.5">-2.5% (1 FCBN)</option>
+              <option value="-5">-5.0% (2 FCBN)</option>
+              <option value="-7.5">-7.5% (3 FCBN)</option>
+              <option value="-10">-10.0% (4 FCBN)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="input-vin">
+              <span>Applied V<sub>in</sub></span>
+              <span class="unit">V<sub>LL</sub></span>
+            </label>
+            <input type="number" id="input-vin" min="1" step="any" value="480" placeholder="Nominal" />
+          </div>
+
+          <div class="field">
+            <label for="input-mvasc">
+              <span>Upstream Fault</span>
+              <span class="unit">MVA<sub>sc</sub></span>
+            </label>
+            <input type="number" id="input-mvasc" min="0" step="any" placeholder="∞ (Infinite Bus)" />
+          </div>
+
+          <div class="field">
+            <label for="input-xr">
+              <span>X/R Ratio</span>
+              <span class="unit">opt.</span>
+            </label>
+            <input type="number" id="input-xr" min="0" step="0.5" placeholder="e.g. 5" />
+          </div>
+        </form>
+      </section>
+
+      <!-- Side-by-Side Live Results Panel -->
+      <section class="panel" aria-labelledby="results-heading">
+        <div class="panel-head">
+          <h2 id="results-heading">Live Results — Primary vs. Secondary</h2>
+          <span class="panel-tag" id="badge-bank-kva">75.0 kVA Bank</span>
+        </div>
+
+        <!-- Pinned Side-by-Side Primary & Secondary -->
+        <div class="side-by-side">
+          <div class="side-card primary">
+            <div class="side-title">
+              <h3 id="pri-heading">PRIMARY (Δ)</h3>
+              <span class="terminal-pill">H1–H2–H3</span>
+            </div>
+            <div class="metric-list">
+              <button type="button" class="metric-row" data-trace="ratings-v">
+                <span class="metric-label">Line Voltage (V<sub>L1</sub>)</span>
+                <span class="metric-val" id="out-vpri-l">—</span>
+              </button>
+              <button type="button" class="metric-row" data-trace="ratings-v">
+                <span class="metric-label">Phase Voltage (V<sub>φ1</sub>)</span>
+                <span class="metric-val" id="out-vpri-p">—</span>
+              </button>
+              <button type="button" class="metric-row" data-trace="ratings-i">
+                <span class="metric-label">Line Current (I<sub>L1</sub> / FLA)</span>
+                <span class="metric-val" id="out-ipri-l">—</span>
+              </button>
+              <button type="button" class="metric-row" data-trace="ratings-i">
+                <span class="metric-label">Phase Current (I<sub>φ1</sub>)</span>
+                <span class="metric-val" id="out-ipri-p">—</span>
+              </button>
+              <button type="button" class="metric-row" data-trace="nec-ocp">
+                <span class="metric-label">NEC Max Primary OCPD</span>
+                <span class="metric-val" id="out-ocp-pri">—</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="side-card secondary">
+            <div class="side-title">
+              <h3 id="sec-heading">SECONDARY (Y)</h3>
+              <span class="terminal-pill" id="sec-terminals">X0–X1–X2–X3</span>
+            </div>
+            <div class="metric-list">
+              <button type="button" class="metric-row" data-trace="ratings-v">
+                <span class="metric-label">Line Voltage (V<sub>L2</sub>)</span>
+                <span class="metric-val" id="out-vsec-l">—</span>
+              </button>
+              <button type="button" class="metric-row" data-trace="ratings-v">
+                <span class="metric-label" id="label-vsec-p">Phase / L–N (V<sub>φ2</sub>)</span>
+                <span class="metric-val" id="out-vsec-p">—</span>
+              </button>
+              <button type="button" class="metric-row" data-trace="ratings-i">
+                <span class="metric-label">Line Current (I<sub>L2</sub> / FLA)</span>
+                <span class="metric-val" id="out-isec-l">—</span>
+              </button>
+              <button type="button" class="metric-row" data-trace="ratings-i">
+                <span class="metric-label">Phase Current (I<sub>φ2</sub>)</span>
+                <span class="metric-val" id="out-isec-p">—</span>
+              </button>
+              <button type="button" class="metric-row" data-trace="nec-ocp">
+                <span class="metric-label">NEC Max Secondary OCPD</span>
+                <span class="metric-val" id="out-ocp-sec">—</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Engineering Telemetry Strip -->
+        <div class="summary-grid">
+          <button type="button" class="stat-card" data-trace="turns">
+            <div class="stat-kicker">Winding Turns Ratio</div>
+            <div class="stat-value" id="out-turns">—</div>
+            <div class="stat-sub" id="out-turns-sub">a = V<sub>φ1</sub> / V<sub>φ2</sub></div>
+          </button>
+
+          <button type="button" class="stat-card" data-trace="taps">
+            <div class="stat-kicker">No-Load V<sub>L2</sub> (Tap)</div>
+            <div class="stat-value" id="out-tap-v">—</div>
+            <div class="stat-sub" id="out-tap-sub">0.0% tap</div>
+          </button>
+
+          <button type="button" class="stat-card" data-trace="fault">
+            <div class="stat-kicker">Bolted 3φ Fault I<sub>sc</sub></div>
+            <div class="stat-value" id="out-isc">—</div>
+            <div class="stat-sub" id="out-isc-sub">Infinite bus upper bound</div>
+          </button>
+
+          <button type="button" class="stat-card" data-trace="vector">
+            <div class="stat-kicker">Vector Group Shift</div>
+            <div class="stat-value" id="out-shift">—</div>
+            <div class="stat-sub" id="out-shift-sub">IEC 60076 clock</div>
+          </button>
+        </div>
+
+        <div class="trace-hint">
+          <span>Tip: Click any metric card to jump straight to its substituted formula trace below.</span>
+          <span class="mono" id="invariant-status">S<sub>pri</sub> = S<sub>sec</sub> verified</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Visualizer Panel: Winding Schematic | Phasor Clock | Step-by-Step Trace -->
+    <section class="viz-panel" aria-label="Interactive Engineering Visualizers">
+      <div class="viz-tabs">
+        <div class="tab-buttons" role="tablist" aria-label="Visualizer Views">
+          <button type="button" class="tab-btn active" data-viz="schematic" role="tab" aria-selected="true">Winding Schematic</button>
+          <button type="button" class="tab-btn" data-viz="phasor" role="tab" aria-selected="false">Phasor Clock &amp; Paralleling</button>
+          <button type="button" class="tab-btn" data-viz="trace" role="tab" aria-selected="false">Step-by-Step Formula Trace</button>
+        </div>
+        <span class="panel-tag" id="viz-context-tag">Subtractive Polarity (H1/X1) &middot; CCW Rotation</span>
+      </div>
+
+      <div class="viz-body">
+        <!-- Tab 1: Live Winding Schematic SVG -->
+        <div class="tab-pane active" id="pane-schematic" role="tabpanel">
+          <div class="svg-stage" id="schematic-stage" aria-label="Live transformer winding schematic"></div>
+          <div class="legend-row" id="color-legend" aria-label="Conductor Color and Accessible Pattern Legend"></div>
+        </div>
+
+        <!-- Tab 2: 12-Hour IEC Phasor Clock + Parallel Compatibility Checker -->
+        <div class="tab-pane" id="pane-phasor" role="tabpanel">
+          <div class="phasor-grid">
+            <div class="svg-stage" id="phasor-stage" aria-label="12-hour IEC phasor clock diagram"></div>
+
+            <div class="parallel-box">
+              <h3>IEC 60076 Vector Group &amp; Parallel Compatibility Checker</h3>
+              <p id="phasor-summary">HV reference phasor pinned to 12 o'clock (0°); counter-clockwise positive sequence A → B → C.</p>
+
+              <div class="form-grid" style="margin-bottom: 0.85rem;">
+                <div class="field">
+                  <label for="parallel-unit-a"><span>Transformer A (Active)</span></label>
+                  <input type="text" id="parallel-unit-a" readonly />
+                </div>
+                <div class="field">
+                  <label for="parallel-unit-b"><span>Compare Transformer B</span></label>
+                  <select id="parallel-unit-b">
+                    <option value="0">Clock 0 — Dd0 / YNyn0 (0°)</option>
+                    <option value="1">Clock 1 — Dyn1 / Yd1 (-30° ANSI)</option>
+                    <option value="5">Clock 5 — Dyn5 / Yd5 (-150°)</option>
+                    <option value="6">Clock 6 — Dd6 / YNyn6 (180°)</option>
+                    <option value="7">Clock 7 — Dyn7 / Yd7 (+150°)</option>
+                    <option value="11" selected>Clock 11 — Dyn11 / Yd11 (+30° IEC)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="parallel-result" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Clickable Step-by-Step Formula Trace -->
+        <div class="tab-pane" id="pane-trace" role="tabpanel">
+          <div class="trace-grid" id="trace-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick NEC Field Reference Strip -->
+    <section class="ref-strip" aria-label="Quick NEC Field Rules">
+      <article class="ref-card">
+        <h3>NEC 450.3(B) — Winding Protection</h3>
+        <p>Primary-only ≥ 9 A permits 125% (Note 1 next standard OCPD). Primary + Secondary permits 250% primary (strict ceiling, no rounding up) and 125% secondary (Note 1).</p>
+      </article>
+      <article class="ref-card">
+        <h3>NEC 240.4(F) &amp; 240.21(C) — Secondary Taps</h3>
+        <p>Primary OCPD never protects secondary conductors of Δ–Y or High-Leg Δ transformers. Terminate secondary conductors within 10 ft (240.21(C)(2)) or 25 ft (240.21(C)(6)).</p>
+      </article>
+      <article class="ref-card">
+        <h3>NEC 250.30 — Separately Derived Systems</h3>
+        <p>Install a single System Bonding Jumper (SBJ) at X0 or the first disconnect—never both—and connect a Grounding Electrode Conductor (GEC) per Table 250.66.</p>
+      </article>
+    </section>
+
+    <!-- Safety Disclaimer Footer -->
+    <footer class="site-footer">
+      <div>
+        <strong>Safety &amp; Code Notice:</strong> For educational and engineering reference only. Always verify installations against the locally adopted edition of NFPA 70 (NEC), AHJ amendments, IEEE C57, and manufacturer nameplate documentation.
+      </div>
+      <div class="mono">transformers-three-phase &middot; offline static build</div>
+    </footer>
+  </div>
+</body>
+</html>
