@@ -48,9 +48,17 @@ This repository serves as a living engineering reference, study guide, and speci
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution workflow, technical verification rules, and commit discipline |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Community standards and electrical safety disclaimer |
 | [CHANGELOG.md](CHANGELOG.md) | Chronological release log |
+| [HOW_WE_BUILT_IT.md](HOW_WE_BUILT_IT.md) | End-to-end build playbook, engineering review, and repeatable blueprint |
+| [vault/00_HOME.md](vault/00_HOME.md) | Standalone Obsidian Learning Vault (open `vault/` directly in Obsidian) |
 
 ---
 
 ## Safety Notice
 
 All formulas, NEC summaries, and example calculations in this repository are for **educational and reference purposes only**. Always verify installations against the adopted edition of NFPA 70 (NEC), local Authority Having Jurisdiction (AHJ) amendments, and manufacturer nameplate documentation.
+
+---
+
+## Special Thanks
+
+Special thanks to God, to **Gemini**, and special thanks to my two turtles Turbo and Sneaky and their mom Precious.

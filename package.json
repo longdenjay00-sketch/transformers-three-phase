@@ -1,0 +1,22 @@
+{
+  "name": "transformers-three-phase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive three-phase transformer calculator, Three.js 3D core & flux lab, 2D winding schematics, IEC 60076 phasor clock, and NEC 450/240/250 reference.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
