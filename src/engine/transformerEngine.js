@@ -1,5 +1,5 @@
 /**
- * Three-Phase Transformer Pure Calculation Engine
+ * Three-Phase Transformer Pure Calculation Engine (ES Module)
  * Stateless, UI-agnostic math and NEC/IEEE/IEC rule solvers.
  *
  * Modules (per ARCHITECTURE.md):
@@ -9,19 +9,9 @@
  *  - taps
  *  - openDelta
  *  - nec450Ocp
- *
- * Works in browsers (window.TransformerEngine) and Node.js (module.exports).
  */
-(function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
-  } else {
-    root.TransformerEngine = factory();
-  }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  'use strict';
 
-  const SQRT3 = Math.sqrt(3);
+const SQRT3 = Math.sqrt(3);
 
   // NEC 240.6(A) Standard Ampere Ratings for Fuses and Inverse-Time Circuit Breakers
   const NEC_240_6_STANDARD_OCPD = [
@@ -849,18 +839,32 @@
     };
   }
 
-  return {
-    SQRT3,
-    NEC_240_6_STANDARD_OCPD,
-    TOPOLOGY_META,
-    calculateRatings,
-    calculateVectorGroup,
-    checkParallelCompatibility,
-    calculateFaultImpedance,
-    calculateTaps,
-    calculateOpenDelta,
-    selectStandardOcpd,
-    calculateNec450Ocp,
-    solveAll,
-  };
-});
+export {
+  SQRT3,
+  NEC_240_6_STANDARD_OCPD,
+  TOPOLOGY_META,
+  calculateRatings,
+  calculateVectorGroup,
+  checkParallelCompatibility,
+  calculateFaultImpedance,
+  calculateTaps,
+  calculateOpenDelta,
+  selectStandardOcpd,
+  calculateNec450Ocp,
+  solveAll,
+};
+
+export default {
+  SQRT3,
+  NEC_240_6_STANDARD_OCPD,
+  TOPOLOGY_META,
+  calculateRatings,
+  calculateVectorGroup,
+  checkParallelCompatibility,
+  calculateFaultImpedance,
+  calculateTaps,
+  calculateOpenDelta,
+  selectStandardOcpd,
+  calculateNec450Ocp,
+  solveAll,
+};
