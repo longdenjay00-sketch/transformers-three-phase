@@ -1,0 +1,27 @@
+# Code Owners for longdenjay00-sketch/transformers-three-phase
+# GitHub enforces review from matching owners when "Require review from Code Owners" is enabled.
+
+# Default owner for all files
+* @longdenjay00-sketch
+
+# Branch protection, CI guards, and repository governance
+/.github/ @longdenjay00-sketch
+/.githooks/ @longdenjay00-sketch
+/CONTRIBUTING.md @longdenjay00-sketch
+/CODE_OF_CONDUCT.md @longdenjay00-sketch
+/META-DATA.md @longdenjay00-sketch
+
+# NEC / IEEE / IEC technical references and Obsidian vault
+/NEC_ARTICLES.md @longdenjay00-sketch
+/SOURCES.md @longdenjay00-sketch
+/GLOSSARY_OF_TERMS.md @longdenjay00-sketch
+/ARCHITECTURE.md @longdenjay00-sketch
+/DESIGN.md @longdenjay00-sketch
+/vault/ @longdenjay00-sketch
+
+# Application, calculation engine, and build configuration
+/src/ @longdenjay00-sketch
+/js/ @longdenjay00-sketch
+/index.html @longdenjay00-sketch
+/package.json @longdenjay00-sketch
+/vite.config.js @longdenjay00-sketch
