@@ -54,3 +54,9 @@ This repository serves as a living engineering reference, study guide, and speci
 ## Safety Notice
 
 All formulas, NEC summaries, and example calculations in this repository are for **educational and reference purposes only**. Always verify installations against the adopted edition of NFPA 70 (NEC), local Authority Having Jurisdiction (AHJ) amendments, and manufacturer nameplate documentation.
+
+---
+
+## Special Thanks
+
+Special thanks to God, and special thanks to my two turtles Turbo and Sneaky and their mom Precious.
