@@ -1,5 +1,12 @@
 # Three-Phase Transformers — Interactive Reference & Learning Repository
 
+[![CI](https://github.com/longdenjay00-sketch/transformers-three-phase/actions/workflows/ci.yml/badge.svg)](https://github.com/longdenjay00-sketch/transformers-three-phase/actions/workflows/ci.yml)
+[![Deploy GitHub Pages](https://github.com/longdenjay00-sketch/transformers-three-phase/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/longdenjay00-sketch/transformers-three-phase/actions/workflows/deploy-pages.yml)
+[![Live app](https://img.shields.io/badge/live%20app-GitHub%20Pages-2ea44f?logo=github)](https://longdenjay00-sketch.github.io/transformers-three-phase/)
+![Node](https://img.shields.io/badge/node-20%20%7C%2022-339933?logo=node.js&logoColor=white)
+![Vite](https://img.shields.io/badge/built%20with-Vite-646CFF?logo=vite&logoColor=white)
+![Three.js](https://img.shields.io/badge/3D-Three.js-000000?logo=three.js&logoColor=white)
+
 > A structured, code-aligned learning repository and calculation reference for three-phase power and distribution transformers.
 
 **Live app:** [longdenjay00-sketch.github.io/transformers-three-phase](https://longdenjay00-sketch.github.io/transformers-three-phase/)

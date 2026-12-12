@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Repository governance: `CODEOWNERS`, pull request template, Dependabot config, the `main` protection ruleset (`.github/rulesets/main-protection.json`), its apply script, `.github/BRANCH_PROTECTION.md`, and an optional local `pre-push` hook.
 - Obsidian study vault (`vault/`).
 - Link to the live GitHub Pages app at the top of `README.md`.
+- Status and tech badges (CI, Pages deploy, live app, Node, Vite, Three.js) at the top of `README.md`.
 - `HOW_WE_BUILT_IT.md` build write-up and the `investor-package/` memo, financial model, and pitch deck.
 
 ### Changed
