@@ -2,6 +2,8 @@
 
 > A structured, code-aligned learning repository and calculation reference for three-phase power and distribution transformers.
 
+**Live app:** [longdenjay00-sketch.github.io/transformers-three-phase](https://longdenjay00-sketch.github.io/transformers-three-phase/)
+
 ---
 
 ## Overview
