@@ -1,6 +1,6 @@
 {
   "name": "transformers-three-phase",
-  "version": "1.0.0",
+  "version": "0.3.0",
   "license": "MIT",
   "private": true,
   "type": "module",

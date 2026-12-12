@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+---
+
+## [0.3.0] - 2026-12-12
+
 ### Added
 - Stateless three-phase calculation engine (`src/engine/transformerEngine.js`): ratings, vector groups and parallel compatibility, fault impedance, taps, open-delta derating, and NEC 450.3 overcurrent protection sizing, with unit tests in `tests/engine.test.js` (Milestone M2).
 - Interactive calculator UI: topology bar, commercial presets, SVG winding schematic, IEC 60076 phasor clock, and click-to-trace equations (Milestone M3).
@@ -51,3 +55,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `CONTRIBUTING.md`: Atomic single-file Git commit workflow, technical verification rules, and PR checklist.
 - `CODE_OF_CONDUCT.md`: Community participation standards and NFPA 70E electrical safety disclaimer.
 - `CHANGELOG.md`: Release history log.
+
+[Unreleased]: https://github.com/longdenjay00-sketch/transformers-three-phase/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/longdenjay00-sketch/transformers-three-phase/releases/tag/v0.3.0
