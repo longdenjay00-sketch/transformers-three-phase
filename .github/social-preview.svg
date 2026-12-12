@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <radialGradient id="glow" cx="950" cy="320" r="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#25344a" stroke-width="1" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="#0b111a"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+  <rect x="0" y="0" width="1280" height="8" fill="#38bdf8"/>
+
+  <g font-family="DejaVu Sans" fill="#e2e8f0">
+    <text x="80" y="128" font-size="20" font-weight="bold" fill="#38bdf8" letter-spacing="3">INTERACTIVE REFERENCE &amp; CALCULATOR</text>
+    <text x="80" y="218" font-size="70" font-weight="bold">Three-Phase</text>
+    <text x="80" y="298" font-size="70" font-weight="bold">Transformers</text>
+    <text x="80" y="352" font-size="26" fill="#94a3b8">Ratings · fault current · taps · vector groups</text>
+    <text x="80" y="388" font-size="26" fill="#94a3b8">NEC 450 / 240 / 250 sizing · 3D lab</text>
+
+    <g font-size="20" font-weight="bold">
+      <rect x="80" y="430" width="150" height="44" rx="22" fill="#152030" stroke="#f59e0b" stroke-width="2"/>
+      <text x="155" y="459" text-anchor="middle" fill="#f59e0b">Δ  Delta</text>
+      <rect x="244" y="430" width="140" height="44" rx="22" fill="#152030" stroke="#22d3ee" stroke-width="2"/>
+      <text x="314" y="459" text-anchor="middle" fill="#22d3ee">Y  Wye</text>
+      <rect x="398" y="430" width="140" height="44" rx="22" fill="#152030" stroke="#38bdf8" stroke-width="2"/>
+      <text x="468" y="459" text-anchor="middle" fill="#38bdf8">Dyn11</text>
+    </g>
+
+    <text x="80" y="572" font-size="22" fill="#6c7f99">longdenjay00-sketch.github.io/transformers-three-phase</text>
+  </g>
+
+  <!-- phasor clock -->
+  <g>
+    <circle cx="950" cy="320" r="225" fill="#111927" stroke="#374c6b" stroke-width="3"/>
+    <g stroke="#6c7f99" stroke-width="3" stroke-linecap="round">
+      <line x1="950" y1="103" x2="950" y2="117"/>
+      <line x1="1058.5" y1="132.1" x2="1051.5" y2="144.2"/>
+      <line x1="1137.9" y1="211.5" x2="1125.8" y2="218.5"/>
+      <line x1="1167" y1="320" x2="1153" y2="320"/>
+      <line x1="1137.9" y1="428.5" x2="1125.8" y2="421.5"/>
+      <line x1="1058.5" y1="507.9" x2="1051.5" y2="495.8"/>
+      <line x1="950" y1="537" x2="950" y2="523"/>
+      <line x1="841.5" y1="507.9" x2="848.5" y2="495.8"/>
+      <line x1="762.1" y1="428.5" x2="774.2" y2="421.5"/>
+      <line x1="733" y1="320" x2="747" y2="320"/>
+      <line x1="762.1" y1="211.5" x2="774.2" y2="218.5"/>
+      <line x1="841.5" y1="132.1" x2="848.5" y2="144.2"/>
+    </g>
+
+    <!-- primary delta (H1/H2/H3: brown-orange-yellow) -->
+    <g stroke-width="6" stroke-linecap="round" fill="none">
+      <line x1="950" y1="130" x2="1114.5" y2="415" stroke="#f97316"/>
+      <line x1="1114.5" y1="415" x2="785.5" y2="415" stroke="#facc15"/>
+      <line x1="785.5" y1="415" x2="950" y2="130" stroke="#b45309"/>
+    </g>
+    <g stroke="#0b111a" stroke-width="3">
+      <circle cx="950" cy="130" r="11" fill="#b45309"/>
+      <circle cx="1114.5" cy="415" r="11" fill="#f97316"/>
+      <circle cx="785.5" cy="415" r="11" fill="#facc15"/>
+    </g>
+
+    <!-- secondary wye (X1/X2/X3), rotated -30° for Dyn11 -->
+    <g stroke-width="6" stroke-linecap="round">
+      <line x1="950" y1="320" x2="875" y2="190.1" stroke="#e2e8f0"/>
+      <line x1="950" y1="320" x2="1100" y2="320" stroke="#ef4444"/>
+      <line x1="950" y1="320" x2="875" y2="449.9" stroke="#38bdf8"/>
+    </g>
+    <g stroke="#0b111a" stroke-width="3">
+      <circle cx="875" cy="190.1" r="9" fill="#e2e8f0"/>
+      <circle cx="1100" cy="320" r="9" fill="#ef4444"/>
+      <circle cx="875" cy="449.9" r="9" fill="#38bdf8"/>
+      <circle cx="950" cy="320" r="10" fill="#22c55e"/>
+    </g>
+
+    <!-- 30° shift arc -->
+    <path d="M 950 230 A 90 90 0 0 0 905 242.1" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 5"/>
+    <text x="928" y="218" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#38bdf8" text-anchor="middle">30°</text>
+  </g>
+</svg>
