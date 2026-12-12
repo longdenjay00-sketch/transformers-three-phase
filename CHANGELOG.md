@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 - "Contributions welcome" badge in `README.md`, linking to `CONTRIBUTING.md`.
+- Issue forms in `.github/ISSUE_TEMPLATE/`: calculation or code error, bug report, feature request, and documentation fix, plus contact links.
 
 ---
 
