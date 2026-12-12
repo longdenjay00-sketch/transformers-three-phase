@@ -20,6 +20,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Changed
 - `README.md`: Special Thanks section and updated repository map.
 
+### Removed
+- `notes.md`, `notes2.md`, `notes3.md`: pasted AI session logs with local `file://` paths, not project docs.
+
 ### Fixed
 - `CHANGELOG.md`: removed a pasted session summary that had been committed above the title.
 
