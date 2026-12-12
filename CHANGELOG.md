@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- "Contributions welcome" badge in `README.md`, linking to `CONTRIBUTING.md`.
+
 ---
 
 ## [0.3.0] - 2026-12-12

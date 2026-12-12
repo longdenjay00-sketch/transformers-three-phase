@@ -7,6 +7,7 @@
 ![Vite](https://img.shields.io/badge/built%20with-Vite-646CFF?logo=vite&logoColor=white)
 ![Three.js](https://img.shields.io/badge/3D-Three.js-000000?logo=three.js&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen)](CONTRIBUTING.md)
 
 > A structured, code-aligned learning repository and calculation reference for three-phase power and distribution transformers.
 
