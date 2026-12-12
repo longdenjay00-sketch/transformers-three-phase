@@ -58,6 +58,7 @@ This repository serves as a living engineering reference, study guide, and speci
 | [MILESTONES.md](MILESTONES.md) | Development and curriculum roadmap |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution workflow, technical verification rules, and commit discipline |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Community standards and electrical safety disclaimer |
+| [SECURITY.md](SECURITY.md) | Supported versions and how to report a vulnerability privately |
 | [CHANGELOG.md](CHANGELOG.md) | Chronological release log |
 | [HOW_WE_BUILT_IT.md](HOW_WE_BUILT_IT.md) | End-to-end build playbook, engineering review, and repeatable blueprint |
 | [vault/00_HOME.md](vault/00_HOME.md) | Standalone Obsidian Learning Vault (open `vault/` directly in Obsidian) |
