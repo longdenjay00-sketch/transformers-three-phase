@@ -8,8 +8,6 @@ A three-phase transformer learning repository with two halves:
 - **Knowledge layer:** Markdown reference docs at the root (`GLOSSARY_OF_TERMS.md`, `NEC_ARTICLES.md`, `SOURCES.md`, `TAGS.md`, etc.) plus a standalone Obsidian vault in `vault/` (open `vault/` itself in Obsidian; `vault/00_HOME.md` is the entry point).
 - **Interactive web app:** a Vite + Three.js single-page calculator/visualizer (`index.html` → `src/main.js`).
 
-`notes.md`, `notes2.md`, `notes3.md` are pasted chat transcripts from an older `js/`-based layout (`js/app.js`, `js/scene3d.js`, …). Those paths no longer exist; don't treat the notes as current architecture.
-
 ## Commands
 
 ```bash
