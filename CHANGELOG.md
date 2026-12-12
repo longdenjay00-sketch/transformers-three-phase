@@ -1,5 +1,3 @@
-ARCHITECTURE.md and DESIGN.md.                                                                                                                                                                                                                                              Files Committed                                                                                                                                                                                                                                                                 1. js/engine.js (95a5678) — Stateless calculation engine implementing all 6 modules: ratings, vectorGroup +                             checkParallelCompatibility, faultImpedance, taps, openDelta, and nec450Ocp (NEC Tables 450.3(B)/(A), Note 1 rounding rules, and         240.6(A) standard OCPD ratings).                                                                                                        2. styles.css (06d3882) — Zero-dependency responsive stylesheet with dark/light theme support, US/NEC phase conductor color tokens,     side-by-side primary/secondary telemetry cards, and SVG stage styling.                                                                  3. index.html (87e661a) — Interactive calculator shell (lowercase index.html so GitHub Pages and static HTTP servers auto-serve /)      with topology bar (Δ–Y, Y–Δ, Δ–Δ, Y–Y, Open-Δ, High-Leg Δ), commercial presets, nameplate inputs, pinned Primary/Secondary outputs,     and tabbed visualizers.                                                                                                                 4. js/app.js (7464700) — UI controller wiring live calculations to the SVG winding schematic (with polarity dots, grounded X0,          high-leg orange B-phase, and accessible stroke patterns), 12-hour IEC 60076 phasor clock + parallel checker, boundary warnings, and     click-to-trace substituted equations.                                                                                                                                                                                                                                           Verification & Git Sync                                                                                                                                                                                                                                                         • Math & Syntax: Passed node --check on js/engine.js and js/app.js plus golden test vectors (75 kVA 480V Δ → 208Y/120V, NEC 450.        3(B) 125%/250% rounding ceilings, Open-Delta 57.7% / 86.6% derating, High-Leg 208 V B–N, tap excitation, and vector-group               paralleling).                                                                                                                           • Branches Synced: HEAD switched to feature/api-request mid-session from outside this turn, so both feature/html,css,js and             feature/api-request were cleanly fast-forwarded and pushed to origin at 7464700 (with pre-existing unstaged/untracked workspace         files left untouched).                                                                                                                  • Run Locally: Open index.html directly offline or serve via python3 -m http.server 8080
-
 # Changelog
 
 All notable changes to `transformers-three-phase` are documented in this file.
@@ -10,9 +8,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-### Planned
-- Pure stateless three-phase calculation engine (`ratings`, `vector_group`, `fault_impedance`, `taps`, `open_delta`, `nec_450_ocp`) with golden test suite (Milestone M2).
-- Interactive phasor clock and topology calculator UI (Milestone M3).
+### Added
+- Stateless three-phase calculation engine (`src/engine/transformerEngine.js`): ratings, vector groups and parallel compatibility, fault impedance, taps, open-delta derating, and NEC 450.3 overcurrent protection sizing, with unit tests in `tests/engine.test.js` (Milestone M2).
+- Interactive calculator UI: topology bar, commercial presets, SVG winding schematic, IEC 60076 phasor clock, and click-to-trace equations (Milestone M3).
+- Vite build with a modular Three.js 3D transformer lab (`src/`, `package.json`).
+- GitHub Actions workflows: CI, security scan, GitHub Pages deploy, release, and `branch-guard`.
+- Repository governance: `CODEOWNERS`, pull request template, Dependabot config, the `main` protection ruleset (`.github/rulesets/main-protection.json`), its apply script, `.github/BRANCH_PROTECTION.md`, and an optional local `pre-push` hook.
+- Obsidian study vault (`vault/`).
+- `HOW_WE_BUILT_IT.md` build write-up and the `investor-package/` memo, financial model, and pitch deck.
+
+### Changed
+- `README.md`: Special Thanks section and updated repository map.
+
+### Fixed
+- `CHANGELOG.md`: removed a pasted session summary that had been committed above the title.
+
+### Security
+- The `main` protection ruleset is now applied on GitHub. It was committed but never pushed to the API, so `main` had been unprotected.
 
 ---
 
