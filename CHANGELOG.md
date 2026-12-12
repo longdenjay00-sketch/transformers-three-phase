@@ -17,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Obsidian study vault (`vault/`).
 - Link to the live GitHub Pages app at the top of `README.md`.
 - Status and tech badges (CI, Pages deploy, live app, Node, Vite, Three.js) at the top of `README.md`.
+- MIT `LICENSE`, with a license badge and section in `README.md` and `"license": "MIT"` in `package.json`.
 - `HOW_WE_BUILT_IT.md` build write-up and the `investor-package/` memo, financial model, and pitch deck.
 
 ### Changed
