@@ -1,6 +1,7 @@
 {
   "name": "transformers-three-phase",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "Interactive three-phase transformer calculator, Three.js 3D core & flux lab, 2D winding schematics, IEC 60076 phasor clock, and NEC 450/240/250 reference.",

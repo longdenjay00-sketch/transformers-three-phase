@@ -6,6 +6,7 @@
 ![Node](https://img.shields.io/badge/node-20%20%7C%2022-339933?logo=node.js&logoColor=white)
 ![Vite](https://img.shields.io/badge/built%20with-Vite-646CFF?logo=vite&logoColor=white)
 ![Three.js](https://img.shields.io/badge/3D-Three.js-000000?logo=three.js&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 > A structured, code-aligned learning repository and calculation reference for three-phase power and distribution transformers.
 
@@ -71,3 +72,9 @@ All formulas, NEC summaries, and example calculations in this repository are for
 ## Special Thanks
 
 Special thanks to God, to **Gemini**, and special thanks to my two turtles Turbo and Sneaky and their mom Precious.
+
+---
+
+## License
+
+The code is released under the [MIT License](LICENSE). The license does not replace the [Safety Notice](#safety-notice): verify all calculations against the current NEC and local codes.
