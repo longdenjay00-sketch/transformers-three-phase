@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live app
+    url: https://longdenjay00-sketch.github.io/transformers-three-phase/
+    about: Try the calculator first, to check the issue still happens.
+  - name: Contributing guide
+    url: https://github.com/longdenjay00-sketch/transformers-three-phase/blob/main/CONTRIBUTING.md
+    about: Commit, verification, and citation rules for pull requests.
